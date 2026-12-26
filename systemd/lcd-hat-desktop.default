@@ -1,0 +1,22 @@
+# Configuration for lcd-hat-desktop.service (/etc/default/lcd-hat-desktop)
+
+# Login user for the 3 persistent PTY terminals and owner of ROM save files
+LCD_USER=orangepi
+
+# Folder scanned for .zip / .gbc / .gb / .gba ROM files (saves stored in $LCD_ROM_DIR/saves)
+LCD_ROM_DIR=/home/orangepi/gba
+
+# SPI device & bus frequency in Hz (24000000 = 24 MHz)
+LCD_SPI_DEV=/dev/spidev3.0
+LCD_SPI_HZ=24000000
+
+# Screen & joystick orientation in degrees: 0, 90, 180, or 270
+LCD_ROTATE=0
+
+# Status bar network / USB gadget interface names (leave LCD_UDC_NAME empty for auto-detect)
+LCD_WIFI_IFACE=wlan0
+LCD_UDC_NAME=
+
+# X11 display mirrored when switched into UI mode via 'turnmeup'
+DISPLAY=:1
+XAUTHORITY=/home/orangepi/.Xauthority

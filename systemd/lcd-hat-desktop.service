@@ -1,0 +1,13 @@
+[Unit]
+Description=Waveshare 240x240 ST7789 LCD HAT Multi-TTY Console, GBC/GBA Emulator & X11 Mirror
+After=network.target multi-user.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/lcd-hat-desktop
+ExecStart=/usr/local/bin/lcd-hat-desktop
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+#!/bin/bash
+set -e
+
+[ -f /etc/default/lcd-hat-desktop ] && . /etc/default/lcd-hat-desktop
+TARGET_USER="${LCD_USER:-orangepi}"
+TARGET_DISPLAY="${DISPLAY:-:1}"
+USER_HOME=$(getent passwd "$TARGET_USER" | cut -d: -f6)
+TARGET_XAUTH="${XAUTHORITY:-${USER_HOME}/.Xauthority}"
+
+MODE="${1:-480x480}"
+case "$MODE" in
+    hat|square|small) RES="480x480" ;;
+    medium)           RES="720x720" ;;
+    hd|vnc|default)   RES="1280x720" ;;
+    *)                RES="$MODE" ;;
+esac
+
+W="${RES%x*}"
+H="${RES#*x}"
+
+runuser -u "$TARGET_USER" -- env DISPLAY="$TARGET_DISPLAY" XAUTHORITY="$TARGET_XAUTH" bash -c "
+    xrandr --newmode '${RES}' 25.00 ${W} ${W} ${W} ${W} ${H} ${H} ${H} ${H} >/dev/null 2>&1 || true
+    OUT=\$(xrandr | awk '/ connected/{print \$1; exit}')
+    xrandr --addmode \"\$OUT\" '${RES}' >/dev/null 2>&1 || true
+    xrandr --output \"\$OUT\" --mode '${RES}' 2>/dev/null || xrandr --fb '${RES}'
+"
+echo "Switched X11 display ${TARGET_DISPLAY} to ${RES}"

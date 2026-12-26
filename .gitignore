@@ -1,0 +1,6 @@
+lcd-hat-desktop
+src/*.o
+*.o
+build/
+.DS_Store
+Thumbs.db

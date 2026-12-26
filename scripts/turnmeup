@@ -1,0 +1,31 @@
+#!/bin/bash
+set -e
+
+MODE_FILE="${LCD_MODE_FILE:-/run/lcd-hat-mode}"
+CUR="TTY"
+[ -f "$MODE_FILE" ] && CUR=$(tr -d ' \r\n' < "$MODE_FILE" | tr '[:lower:]' '[:upper:]')
+
+ARG=$(echo "${1:-}" | tr '[:lower:]' '[:upper:]')
+case "$ARG" in
+    UI|DESKTOP) NEXT="UI" ;;
+    GBC|GBA)    NEXT="GBC" ;;
+    TTY|TERM)   NEXT="TTY" ;;
+    "")
+        if [ "$CUR" = "UI" ]; then
+            NEXT="TTY"
+        else
+            NEXT="UI"
+        fi
+        ;;
+    *)
+        echo "Usage: turnmeup [ui|tty|gbc]"
+        exit 1
+        ;;
+esac
+
+echo "$NEXT" > "$MODE_FILE"
+case "$NEXT" in
+    UI)  echo "[LCD HAT] Switched to UI Desktop Mode (Joystick=Mouse, K1=Ctrl+C, K2=Ctrl+V, K3=Alt+Tab)." ;;
+    GBC) echo "[LCD HAT] Opened GBC/GBA Game Menu." ;;
+    TTY) echo "[LCD HAT] Switched to 3-TTY Terminal Mode (Joystick=Arrows/Enter, K1/K2=Cycle, K3=htop/Kill)." ;;
+esac

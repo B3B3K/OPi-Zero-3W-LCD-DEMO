@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+
+MODE_FILE="${LCD_MODE_FILE:-/run/lcd-hat-mode}"
+echo "GBC" > "$MODE_FILE"
+echo "[LCD HAT] Opened GBC/GBA Game Menu on 240x240 screen."
