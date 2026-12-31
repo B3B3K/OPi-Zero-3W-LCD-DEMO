@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Visual FPS Benchmark
+Comment=GPU (PowerVR) / CPU 1-Core / CPU 8-Core / NPU (VIPLite) Visual FPS Benchmark
+Exec=/usr/local/bin/opi-fps-bench --bench-all
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;
+StartupNotify=false
